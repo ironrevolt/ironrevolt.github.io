@@ -6,6 +6,9 @@
 <title>Iron Revolt</title>
 <meta name="description" content="Iron Revolt, an Old School RuneScape clan. Home world 354.">
 <meta name="theme-color" content="#040308">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="88x88" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
 <style>
   :root {
     --bg: #040308;
@@ -73,6 +76,10 @@
     color: var(--accent);
     text-shadow: 0 0 18px rgba(160, 110, 255, .55), 0 0 2px rgba(200, 170, 255, .6);
   }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .ver { margin: 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ver a { color: var(--muted); }
+  .ver a:hover { color: var(--accent); }
   .tagline { margin: 6px 0 0; color: var(--muted); }
   .world {
     display: inline-block;
@@ -225,7 +232,11 @@
 <img class="char char-right" src="img/char-right.png" alt="" width="446" height="972">
 <main>
   <header>
-    <h1>Iron <span>Revolt</span></h1>
+    <div class="top">
+      <h1>Iron <span>Revolt</span></h1>
+      <!-- .github/workflows/pages.yml replaces this link's address and text with the published commit -->
+      <p class="ver">v1.0 · <a target="_blank" rel="noopener" href="https://github.com/ironrevolt/ironrevolt.github.io/commits/main">local copy</a></p>
+    </div>
     <p class="tagline">An Old School RuneScape clan.</p>
     <div class="world">Home world <b>354</b></div>
     <p class="join">Want in? Join the clan chat as a guest and ask for an invite.</p>
