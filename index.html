@@ -31,7 +31,7 @@
     font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     display: flex;
     justify-content: center;
-    padding: 120px 20px 56px;
+    padding: 72px 20px 56px;
   }
 
   #void {
@@ -42,6 +42,21 @@
     z-index: 0;
     pointer-events: none;
   }
+
+  /* Characters flanking the content, standing on the bottom of the screen */
+  .char {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    z-index: 0;
+    height: min(48vh, 440px);
+    width: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 0 22px rgba(139, 92, 246, .3)) drop-shadow(0 6px 10px rgba(0, 0, 0, .8));
+  }
+  .char-left { right: calc(50% + 300px + 48px); }
+  .char-right { left: calc(50% + 300px + 48px); }
+  @media (min-width: 1120px) and (min-height: 560px) { .char { display: block; } }
 
   main { position: relative; z-index: 1; width: 100%; max-width: 600px; }
   a { color: var(--accent); }
@@ -74,7 +89,6 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    margin-top: 20px;
     padding: 14px 26px;
     border-radius: 12px;
     background: linear-gradient(135deg, #8b5cf6, #5b3fd0);
@@ -93,7 +107,25 @@
     outline: none;
   }
   .discord svg { width: 28px; height: 28px; flex: none; }
-  @media (max-width: 480px) { .discord { display: flex; justify-content: center; } }
+  .links { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 20px; }
+  .wom {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+  }
+  .wom img { display: block; height: 22px; width: auto; }
+  .wom:hover, .wom:focus-visible {
+    transform: translateY(-2px);
+    background: var(--card-hover);
+    border-color: var(--accent);
+    box-shadow: 0 0 24px rgba(139, 92, 246, .25);
+    outline: none;
+  }
+  @media (max-width: 480px) { .links > a { flex: 1 1 100%; justify-content: center; } }
 
   /* Upcoming bingo banner */
   .banner {
@@ -111,6 +143,20 @@
   .schedule li > span { font-size: 1.1rem; line-height: 1.4; }
   .schedule b { color: var(--text); }
   .banner .note { margin: 14px 0 0; font-size: .95rem; }
+  .signup {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8b5cf6, #5b3fd0);
+    border: 1px solid rgba(200, 170, 255, .45);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s, filter .15s;
+  }
+  .signup::after { content: " →"; }
+  .signup:hover, .signup:focus-visible { transform: translateY(-2px); box-shadow: 0 0 28px rgba(160, 110, 255, .5); filter: brightness(1.1); outline: none; }
 
   /* Previous results */
   .results {
@@ -175,27 +221,35 @@
 </head>
 <body>
 <canvas id="void" aria-hidden="true"></canvas>
+<img class="char char-left" src="img/char-left.png" alt="" width="167" height="360">
+<img class="char char-right" src="img/char-right.png" alt="" width="446" height="972">
 <main>
   <header>
     <h1>Iron <span>Revolt</span></h1>
     <p class="tagline">An Old School RuneScape clan.</p>
     <div class="world">Home world <b>354</b></div>
     <p class="join">Want in? Join the clan chat as a guest and ask for an invite.</p>
-    <a class="discord" href="https://discord.gg/s5f2mm5xyr">
+    <div class="links">
+    <a class="discord" href="https://discord.gg/s5f2mm5xyr" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.37-.44.86-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.1.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.07 0a.07.07 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>
       Join our Discord
     </a>
+    <a class="wom" href="https://wiseoldman.net/groups/9494" target="_blank" rel="noopener" aria-label="Iron Revolt on Wise Old Man">
+      <img src="img/wom-logo.svg" alt="" width="124" height="22">
+    </a>
+    </div>
   </header>
 
   <section class="banner" id="bingo-banner" aria-labelledby="bingo-heading">
     <h2 id="bingo-heading">📣 Clan bingo is coming!</h2>
     <p class="intro">Mark your calendars:</p>
     <ul class="schedule">
-      <li><span>🗓️</span><div><b>Sat, Dec 19</b> – Sign-ups open</div></li>
+      <li><span>🗓️</span><div><b>Sat, Dec 19</b> – <a href="https://discord-bingo-forge.lovable.app/signup" target="_blank" rel="noopener">Sign-ups</a> open</div></li>
       <li><span>📝</span><div><b>Sat, Jan 2 @ 2:00 PM EST</b> – Team draft. The board is revealed and bingo starts as soon as the draft wraps up.</div></li>
       <li><span>🏁</span><div><b>Sun, Jan 17</b> – Bingo ends at 11:59 PM EST</div></li>
     </ul>
     <p class="note">Tiles, rules and prizes coming soon.</p>
+    <a class="signup" href="https://discord-bingo-forge.lovable.app/signup" target="_blank" rel="noopener">Sign up for bingo</a>
   </section>
 
   <section class="tools-section" aria-labelledby="tools-heading">
@@ -203,7 +257,7 @@
     <p class="section-intro">Tools built by our clan.</p>
     <ul class="tools">
       <li>
-        <a class="tool" href="https://ironrevolt.github.io/sra-dry-tracker/">
+        <a class="tool" href="https://ironrevolt.github.io/sra-dry-tracker/" target="_blank" rel="noopener">
           <span class="tool-icon" aria-hidden="true">🪓</span>
           <div>
             <strong>SRA Dry Tracker</strong>
@@ -213,7 +267,7 @@
         </a>
       </li>
       <li>
-        <a class="tool" href="https://ironrevolt.github.io/osrs-screenshot-gallery/">
+        <a class="tool" href="https://ironrevolt.github.io/osrs-screenshot-gallery/" target="_blank" rel="noopener">
           <span class="tool-icon" aria-hidden="true">📸</span>
           <div>
             <strong>Screenshot Gallery</strong>
@@ -226,7 +280,7 @@
   </section>
 
   <h2 class="section-heading">Previous bingo</h2>
-  <a class="results" href="https://ironrevolt.github.io/bingo-v4/">
+  <a class="results" href="https://ironrevolt.github.io/bingo-v4/" target="_blank" rel="noopener">
     <span class="icon" aria-hidden="true">🏆</span>
     <div>
       <strong>Bingo V4 results &amp; Wrapped</strong>
@@ -235,7 +289,7 @@
     <span class="arrow" aria-hidden="true">→</span>
   </a>
 
-  <footer><a href="https://github.com/ironrevolt">github.com/ironrevolt</a></footer>
+  <footer><a href="https://github.com/ironrevolt" target="_blank" rel="noopener">github.com/ironrevolt</a></footer>
 </main>
 
 <script>
@@ -247,8 +301,7 @@
 
 <script>
 /*
- * Night sky: a cluster of void triangles hangs from the top of the page over a
- * twinkling starfield. Star layers and the cluster scroll at different speeds
+ * Night sky: a twinkling starfield whose layers scroll at different speeds
  * for parallax. The odd shooting star crosses the sky, and purple flames burn
  * in the bottom corners.
  */
@@ -257,58 +310,22 @@
   const ctx = canvas.getContext("2d");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const TAU = Math.PI * 2, THIRD = Math.PI / 3;
+  const TAU = Math.PI * 2;
   const rand = (a, b) => a + Math.random() * (b - a);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const key = (r, c) => r + "," + c;
-  const isUp = (r, c) => ((r + c) & 1) === 0;
 
-  // How fast each thing moves relative to the page scroll (1 = with the page).
-  const CANOPY_SPEED = 1.25;
+  // How fast each star layer moves relative to the page scroll (1 = with the page).
   const STAR_LAYERS = [
     { speed: .06, spacing: 64, size: [1.2, 2.2], alpha: .45 },
     { speed: .16, spacing: 96, size: [2, 3.2], alpha: .65 },
     { speed: .32, spacing: 150, size: [3, 4.6], alpha: .85 },
   ];
 
-  let W = 0, H = 0, dpr = 1, S = 32, TH = 28, builtW = 0, scrollY = 0, now = 0, last = 0;
-  let tris = [], stars = [], meteors = [], flames = [];
-  let sprites = [], glowSprite, starSprite, nextMeteor = 3;
+  let W = 0, H = 0, dpr = 1, builtW = 0, scrollY = 0, now = 0, last = 0;
+  let stars = [], meteors = [], flames = [];
+  let glowSprite, starSprite, nextMeteor = 3;
 
   // ---------- sprites ----------
-  const PALETTE = [["#2b2478", "#141040"], ["#4f32a8", "#1d1450"], ["#1f1858", "#0e0a2c"], ["#3a2a92", "#160f44"]];
-  function triVerts(size) {
-    const h = size * Math.sqrt(3) / 2;
-    return [[0, -h * 2 / 3], [size / 2, h / 3], [-size / 2, h / 3]];
-  }
   function makeSprites() {
-    const px = Math.ceil(S * 1.5 * dpr);
-    sprites = PALETTE.map(([hi, lo]) => {
-      const cv = document.createElement("canvas");
-      cv.width = cv.height = px;
-      const g = cv.getContext("2d");
-      g.scale(dpr, dpr);
-      g.translate(S * .75, S * .75);
-      const v = triVerts(S * .9);
-      const path = () => { g.beginPath(); g.moveTo(...v[0]); g.lineTo(...v[1]); g.lineTo(...v[2]); g.closePath(); };
-      const grad = g.createLinearGradient(0, -S * .5, 0, S * .35);
-      grad.addColorStop(0, hi); grad.addColorStop(1, lo);
-      path();
-      g.shadowColor = "rgba(150, 100, 255, .5)";
-      g.shadowBlur = 6;
-      g.fillStyle = grad; g.fill();
-      g.shadowBlur = 0;
-      g.strokeStyle = "rgba(220, 200, 255, .08)";
-      g.lineWidth = 1;
-      g.beginPath();
-      v.forEach(p => { g.moveTo(0, 0); g.lineTo(...p); });
-      g.stroke();
-      path();
-      g.strokeStyle = "rgba(190, 150, 255, .5)";
-      g.stroke();
-      return cv;
-    });
-
     const gs = 64;
     glowSprite = document.createElement("canvas");
     glowSprite.width = glowSprite.height = gs;
@@ -340,43 +357,6 @@
     g.quadraticCurveTo(c - k, c + k, c - r, c);
     g.quadraticCurveTo(c - k, c - k, c, c - r);
     g.fill();
-  }
-
-  // ---------- canopy ----------
-  function buildCanopy() {
-    S = clamp(Math.round(W / 34), 24, 38);
-    TH = S * Math.sqrt(3) / 2;
-    const Y0 = -TH * .4;
-    const cols = Math.ceil(W / (S / 2)) + 3;
-    const X0 = (W - (cols - 1) * S / 2) / 2;
-    const contentHalf = Math.min(320, W / 2 - 10);
-    const ph1 = rand(0, TAU), ph2 = rand(0, TAU);
-
-    // shallow over the content, longer icicles at the sides
-    const depth = [];
-    for (let c = 0; c < cols; c++) {
-      const off = Math.abs(X0 + c * S / 2 - W / 2);
-      const wobble = Math.sin(c * .45 + ph1) * .9 + Math.sin(c * 1.3 + ph2) * .6;
-      const d = off < contentHalf
-        ? 1.6 + wobble * .6 + (W < 700 ? 0 : (off / contentHalf) * .8)
-        : 2.6 + Math.min(3.2, (off - contentHalf) / (S * 2.2)) + wobble + (Math.random() < .18 ? 1.5 : 0);
-      depth.push(clamp(d, 1, 8));
-    }
-
-    const slots = new Set();
-    tris = [];
-    const add = (r, c) => {
-      slots.add(key(r, c));
-      const up = isUp(r, c);
-      tris.push({ x: X0 + c * S / 2, y: Y0 + r * TH + (up ? TH * 2 / 3 : TH / 3), a: up ? 0 : THIRD,
-                  v: (Math.random() * PALETTE.length) | 0, bob: rand(0, TAU) });
-    };
-    for (let r = 0; r < 9; r++) {
-      for (let c = 0; c < cols; c++)
-        if (!isUp(r, c) && r < depth[c] && (r === 0 || slots.has(key(r - 1, c)))) add(r, c);
-      for (let c = 0; c < cols; c++)
-        if (isUp(r, c) && r < depth[c] && (r === 0 || slots.has(key(r, c - 1)) || slots.has(key(r, c + 1)))) add(r, c);
-    }
   }
 
   // ---------- stars ----------
@@ -492,19 +472,6 @@
       glow(e.x, e.y - 40, 320 * e.s, .16 + .05 * Math.sin(now * 9 + e.x) + .03 * Math.sin(now * 23 + e.x));
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
-
-    // canopy
-    const cy = scrollY * CANOPY_SPEED;
-    if (cy < 10 * TH + S) {
-      const half = S * .75;
-      for (const t of tris) {
-        const bob = reduced ? 0 : Math.sin(now * .9 + t.bob) * 1.1;
-        ctx.setTransform(dpr, 0, 0, dpr, t.x * dpr, (t.y - cy + bob) * dpr);
-        ctx.rotate(t.a);
-        ctx.drawImage(sprites[t.v], -half, -half, half * 2, half * 2);
-      }
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-    }
   }
 
   // ---------- loop & sizing ----------
@@ -513,8 +480,8 @@
     const oldH = H;
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    // mobile URL bars change the height while scrolling; only rebuild the canopy on width changes
-    if (W !== builtW) { builtW = W; buildCanopy(); makeSprites(); buildStars(); }
+    // mobile URL bars change the height while scrolling; only rebuild on width changes
+    if (W !== builtW) { builtW = W; buildStars(); }
     else if (Math.abs(H - oldH) > 120) buildStars();
     if (reduced) render();
   }
@@ -529,6 +496,7 @@
     requestAnimationFrame(frame);
   }
 
+  makeSprites();
   window.addEventListener("resize", resize);
   resize();
   if (reduced) window.addEventListener("scroll", () => { scrollY = window.scrollY; render(); }, { passive: true });
