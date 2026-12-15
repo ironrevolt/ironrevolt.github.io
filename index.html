@@ -144,7 +144,18 @@
     box-shadow: 0 0 32px rgba(139, 92, 246, .18), inset 0 0 24px rgba(139, 92, 246, .08);
   }
   .banner h2 { margin: 0 0 4px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
-  .banner .intro { margin: 0 0 14px; color: var(--muted); }
+  .countdown { margin: 14px 0 18px; }
+  .cd-label { margin: 0 0 8px; color: var(--muted); font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
+  .cd-units { display: grid; grid-template-columns: repeat(4, minmax(0, 76px)); gap: 10px; }
+  .cd-units div {
+    padding: 10px 0 8px;
+    text-align: center;
+    background: rgba(8, 6, 20, .6);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .cd-units span { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 14px rgba(160, 110, 255, .6); }
+  .cd-units small { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
   .schedule { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .schedule li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
   .schedule li > span { font-size: 1.1rem; line-height: 1.4; }
@@ -252,10 +263,17 @@
   </header>
 
   <section class="banner" id="bingo-banner" aria-labelledby="bingo-heading">
-    <h2 id="bingo-heading">📣 Clan bingo is coming!</h2>
-    <p class="intro">Mark your calendars:</p>
+    <h2 id="bingo-heading">📣 Bingo sign-ups are open!</h2>
+    <div class="countdown" id="countdown" hidden>
+      <p class="cd-label" id="cd-label">Bingo draft starts in</p>
+      <div class="cd-units">
+        <div><span id="cd-d">0</span><small>days</small></div>
+        <div><span id="cd-h">00</span><small>hrs</small></div>
+        <div><span id="cd-m">00</span><small>min</small></div>
+        <div><span id="cd-s">00</span><small>sec</small></div>
+      </div>
+    </div>
     <ul class="schedule">
-      <li><span>🗓️</span><div><b>Mon, Dec 14</b> – <a href="https://ironrevolt-bingo.lovable.app/signup" target="_blank" rel="noopener">Sign-ups</a> opened</div></li>
       <li><span>📝</span><div><b>Sat, Jan 2 @ 2:00 PM EST</b> – Team draft. The board is revealed and bingo starts as soon as the draft wraps up.</div></li>
       <li><span>🏁</span><div><b>Sun, Jan 17</b> – Bingo ends at 11:59 PM EST</div></li>
     </ul>
@@ -304,10 +322,31 @@
 </main>
 
 <script>
-  // Hide the upcoming-bingo banner once the event is over (Jan 17, 2027 11:59 PM EST).
-  if (Date.now() > Date.parse("2027-01-17T23:59:00-05:00")) {
-    document.getElementById("bingo-banner").hidden = true;
-  }
+  // Bingo banner: count down to the draft, then to the end; hide it once bingo is over.
+  (() => {
+    const DRAFT = Date.parse("2027-01-02T14:00:00-05:00");
+    const END = Date.parse("2027-01-17T23:59:00-05:00");
+    const banner = document.getElementById("bingo-banner");
+    if (Date.now() > END) { banner.hidden = true; return; }
+    const box = document.getElementById("countdown");
+    const label = document.getElementById("cd-label");
+    const el = id => document.getElementById(id);
+    const pad = n => String(n).padStart(2, "0");
+    box.hidden = false;
+    function tick() {
+      const now = Date.now();
+      if (now > END) { banner.hidden = true; return; }
+      const target = now < DRAFT ? DRAFT : END;
+      label.textContent = now < DRAFT ? "Bingo draft starts in" : "Bingo ends in";
+      const t = Math.floor((target - now) / 1000);
+      el("cd-d").textContent = Math.floor(t / 86400);
+      el("cd-h").textContent = pad(Math.floor(t / 3600) % 24);
+      el("cd-m").textContent = pad(Math.floor(t / 60) % 60);
+      el("cd-s").textContent = pad(t % 60);
+      setTimeout(tick, 1000 - (now % 1000));
+    }
+    tick();
+  })();
 </script>
 
 <script>
