@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Revolt</title>
+<meta name="description" content="Iron Revolt, an Old School RuneScape clan. Home world 354.">
+<style>
+  :root {
+    --bg: #14110d;
+    --card: #1e1a14;
+    --card-hover: #262019;
+    --border: #3a3127;
+    --text: #ece4d6;
+    --muted: #a3978a;
+    --accent: #d9a441;
+    --accent-dim: rgba(217, 164, 65, .12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 56px 20px;
+  }
+  main { width: 100%; max-width: 600px; }
+  a { color: var(--accent); }
+
+  /* Header */
+  h1 { margin: 0; font-size: 2.4rem; letter-spacing: -0.02em; line-height: 1.1; }
+  h1 span { color: var(--accent); }
+  .tagline { margin: 6px 0 0; color: var(--muted); }
+  .world {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: .9rem;
+  }
+  .world b { color: var(--accent); }
+  .join { margin: 14px 0 0; }
+
+  /* Upcoming bingo banner */
+  .banner {
+    margin: 32px 0;
+    padding: 20px 22px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+  }
+  .banner h2 { margin: 0 0 4px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
+  .banner .intro { margin: 0 0 14px; color: var(--muted); }
+  .schedule { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .schedule li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
+  .schedule li > span { font-size: 1.1rem; line-height: 1.4; }
+  .schedule b { color: var(--text); }
+  .banner .note { margin: 14px 0 0; font-size: .95rem; }
+
+  /* Previous results */
+  .results {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .results:hover, .results:focus-visible {
+    background: var(--card-hover);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    outline: none;
+  }
+  .results .icon { font-size: 2rem; }
+  .results .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .results strong { display: block; font-size: 1.2rem; }
+  .results p { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
+  .results .arrow { margin-left: auto; font-size: 1.4rem; color: var(--accent); }
+
+  /* Tools */
+  .tools-section { margin-bottom: 36px; }
+  h2#tools-heading, .section-heading { margin: 0 0 4px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
+  .section-heading { margin-bottom: 12px; }
+  .section-intro { margin: 0 0 14px; color: var(--muted); }
+  .tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .tool {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .tool:hover, .tool:focus-visible { background: var(--card-hover); border-color: var(--accent); transform: translateY(-2px); outline: none; }
+  .tool-icon { font-size: 1.8rem; line-height: 1.2; }
+  .tool strong { display: block; font-size: 1.1rem; }
+  .tool p { margin: 4px 0 10px; color: var(--muted); font-size: .95rem; }
+  .tool em { color: var(--text); }
+  .cta { color: var(--accent); font-weight: 600; font-size: .92rem; }
+  .cta::after { content: " →"; }
+
+  footer { margin-top: 48px; font-size: .9rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Iron <span>Revolt</span></h1>
+    <p class="tagline">An Old School RuneScape clan.</p>
+    <div class="world">Home world <b>354</b></div>
+    <p class="join">Want in? Find any Iron Revolt member in game and ask for an invite.</p>
+  </header>
+
+  <section class="banner" id="bingo-banner" aria-labelledby="bingo-heading">
+    <h2 id="bingo-heading">📣 Clan bingo is coming!</h2>
+    <p class="intro">Mark your calendars, here's the schedule:</p>
+    <ul class="schedule">
+      <li><span>🗓️</span><div><b>Sat, Dec 19</b> – Sign-ups open</div></li>
+      <li><span>📝</span><div><b>Sat, Jan 2 @ 2:00 PM EST</b> – Team draft begins. Bingo starts and the board is revealed as soon as the draft wraps up, so be around for it!</div></li>
+      <li><span>🏁</span><div><b>Sun, Jan 17</b> – Bingo ends at 11:59 PM EST</div></li>
+    </ul>
+    <p class="note">Get your name in early. More details on tiles, rules and prizes coming soon.</p>
+  </section>
+
+  <section class="tools-section" aria-labelledby="tools-heading">
+    <h2 id="tools-heading">Clan tools</h2>
+    <p class="section-intro">Free, built by the clan, and they run right in your browser.</p>
+    <ul class="tools">
+      <li>
+        <a class="tool" href="https://ironrevolt.github.io/sra-dry-tracker/">
+          <span class="tool-icon" aria-hidden="true">🪓</span>
+          <div>
+            <strong>SRA Dry Tracker</strong>
+            <p>How dry are you <em>really</em> on the Soulreaper axe? Plug in your kills and see your odds, your luck percentile and roughly how many hours you have left.</p>
+            <span class="cta">Check your dry streak</span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="tool" href="https://ironrevolt.github.io/osrs-screenshot-gallery/">
+          <span class="tool-icon" aria-hidden="true">📸</span>
+          <div>
+            <strong>Screenshot Gallery</strong>
+            <p>Every drop, level and pet your RuneLite has ever screenshotted, in one searchable dashboard. Your files never leave your computer.</p>
+            <span class="cta">Relive your account</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <h2 class="section-heading">Previous bingo</h2>
+  <a class="results" href="https://ironrevolt.github.io/bingo-v4/">
+    <span class="icon" aria-hidden="true">🏆</span>
+    <div>
+      <strong>Bingo V4 results &amp; Wrapped</strong>
+      <p>See how our last bingo played out.</p>
+    </div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+
+  <footer><a href="https://github.com/ironrevolt">github.com/ironrevolt</a></footer>
+</main>
+
+<script>
+  // Hide the upcoming-bingo banner once the event is over (Jan 17, 2027 11:59 PM EST).
+  if (Date.now() > Date.parse("2027-01-17T23:59:00-05:00")) {
+    document.getElementById("bingo-banner").hidden = true;
+  }
+</script>
+</body>
+</html>
