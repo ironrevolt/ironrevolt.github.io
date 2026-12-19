@@ -229,6 +229,18 @@
   .tool strong { display: block; font-size: 1.1rem; }
   .tool p { margin: 4px 0 10px; color: var(--muted); font-size: .95rem; }
   .tool em { color: var(--text); }
+  /* Pink card for the Dink guide, matching the plugin's logo */
+  .tool-dink {
+    border-color: rgba(244, 114, 182, .55);
+    background: linear-gradient(160deg, rgba(244, 114, 182, .14), rgba(120, 40, 110, .12)), var(--card);
+  }
+  .tool-dink:hover, .tool-dink:focus-visible {
+    border-color: #f472b6;
+    background: linear-gradient(160deg, rgba(244, 114, 182, .22), rgba(120, 40, 110, .18)), var(--card-hover);
+    box-shadow: 0 0 24px rgba(244, 114, 182, .3);
+  }
+  .tool-dink .cta { color: #f9a8d4; }
+  .tool-logo { flex: none; width: 32px; height: 48px; image-rendering: pixelated; }
   .cta { color: var(--accent); font-weight: 600; font-size: .92rem; }
   .cta::after { content: " →"; }
 
@@ -246,7 +258,7 @@
     <div class="top">
       <h1>Iron <span>Revolt</span></h1>
       <!-- .github/workflows/pages.yml replaces this link's address and text with the published commit -->
-      <p class="ver">v1.1 · <a target="_blank" rel="noopener" href="https://github.com/ironrevolt/ironrevolt.github.io/commits/main">local copy</a></p>
+      <p class="ver">v1.2 · <a target="_blank" rel="noopener" href="https://github.com/ironrevolt/ironrevolt.github.io/commits/main">local copy</a></p>
     </div>
     <p class="tagline">An Old School RuneScape clan.</p>
     <div class="world">Home world <b>354</b></div>
@@ -279,6 +291,22 @@
     </ul>
     <p class="note">Tiles, rules and prizes coming soon.</p>
     <a class="signup" href="https://ironrevolt-bingo.lovable.app/signup" target="_blank" rel="noopener">Sign up for bingo</a>
+  </section>
+
+  <section class="tools-section" aria-labelledby="guides-heading">
+    <h2 class="section-heading" id="guides-heading">Guides</h2>
+    <ul class="tools">
+      <li>
+        <a class="tool tool-dink" href="/dink/">
+          <img class="tool-logo" src="img/dink/dink-logo.png" alt="" width="32" height="48">
+          <div>
+            <strong>Dink setup</strong>
+            <p>Post your drops, levels and pets to the clan Discord automatically. Install the plugin, copy our settings, type <em>::dinkimport</em>. About a minute.</p>
+            <span class="cta">Set up Dink</span>
+          </div>
+        </a>
+      </li>
+    </ul>
   </section>
 
   <section class="tools-section" aria-labelledby="tools-heading">

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dink setup · Iron Revolt</title>
+<meta name="description" content="Set up the Dink RuneLite plugin so your drops, levels and pets post to the Iron Revolt Discord.">
+<meta name="theme-color" content="#040308">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="88x88" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/favicon.png">
+<style>
+  :root {
+    --bg: #040308;
+    --card: rgba(16, 12, 34, .8);
+    --border: #33296a;
+    --text: #ece8ff;
+    --muted: #a9a2cc;
+    --accent: #b48cff;
+    --accent-strong: #8b5cf6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 70% 40% at 50% -8%, rgba(110, 64, 220, .16), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 56px 20px;
+  }
+  main { width: 100%; max-width: 600px; }
+  a { color: var(--accent); }
+  .back { font-size: .95rem; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  h1 { margin: 16px 0 6px; font-size: 2.1rem; letter-spacing: -0.02em; line-height: 1.15; }
+  h1 span { color: #f472b6; text-shadow: 0 0 18px rgba(244, 114, 182, .5); }
+  h1 .logo { height: 1.1em; width: auto; vertical-align: -0.12em; image-rendering: pixelated; }
+  .intro { margin: 0 0 28px; color: var(--muted); }
+
+  ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps > li {
+    counter-increment: step;
+    position: relative;
+    padding: 18px 20px 18px 64px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #5b3fd0);
+    box-shadow: 0 0 16px rgba(139, 92, 246, .4);
+  }
+  .steps strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--muted); }
+  .steps p + p { margin-top: 8px; }
+  code, kbd {
+    font: .92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--text);
+    background: rgba(8, 6, 20, .7);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 6px;
+  }
+  kbd { font-weight: 700; color: #fff; }
+
+  .copy {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8b5cf6, #5b3fd0);
+    border: 1px solid rgba(200, 170, 255, .45);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, filter .15s;
+  }
+  .copy:hover, .copy:focus-visible { transform: translateY(-2px); box-shadow: 0 0 28px rgba(160, 110, 255, .5); filter: brightness(1.1); outline: none; }
+  .copy.done { background: linear-gradient(135deg, #2fa36b, #1f7a50); }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  textarea {
+    display: block;
+    width: 100%;
+    height: 140px;
+    margin-top: 8px;
+    padding: 10px;
+    resize: vertical;
+    font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--muted);
+    background: rgba(8, 6, 20, .7);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .shot {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .5);
+  }
+  .fine { margin: 28px 0 0; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← Iron Revolt</a>
+  <h1><img class="logo" src="../img/dink/dink-logo.png" alt="" width="32" height="48"> <span>Dink</span> setup</h1>
+  <p class="intro">Dink is a RuneLite plugin that posts your drops, levels, pets, collection log slots and more to the clan Discord. Setup takes about a minute.</p>
+
+  <ol class="steps">
+    <li>
+      <strong>Install Dink</strong>
+      <p>In RuneLite, open the <b>Plugin Hub</b> (wrench icon in the sidebar, then <b>Plugin Hub</b> at the bottom), search for <code>Dink</code> and click <b>Install</b>. It's listed as <b>Dink for Discord</b> by pajlads.</p>
+      <img class="shot" src="../img/dink/plugin-hub.png" alt="Dink for Discord by pajlads in the RuneLite Plugin Hub" width="460" height="202" loading="lazy">
+    </li>
+    <li>
+      <strong>Copy the clan settings</strong>
+      <p>This copies our Dink settings, including the Discord webhook, to your clipboard.</p>
+      <button class="copy" id="copy" type="button">📋 Copy settings</button>
+      <details>
+        <summary>Button not working? Copy it by hand</summary>
+        <textarea id="config" readonly spellcheck="false" aria-label="Dink settings">{"killCountInterval":100,"combatTaskEnabled":true,"gambleRareNotifMessage":"%USERNAME% has received rare loot at gamble count %COUNT%: \n\n%LOOT%","speedrunEnabled":false,"questEnabled":true,"deathNotifMessage":"%USERNAME% has died...","collectionNotifMessage":"%USERNAME% has added %ITEM% to their collection","levelNotifyVirtual":true,"questNotifMessage":"%USERNAME% has completed a quest: %QUEST%","killCountEnabled":true,"slayerNotifMessage":"%USERNAME% has completed a slayer task: %TASK%, getting %POINTS% points and making that %TASKCOUNT% tasks completed","levelInterval":10,"notifyTrades":false,"speedrunMessage":"%USERNAME% has just finished a speedrun of %QUEST% with a time of %TIME% (their PB is %BEST%)","sendDiscordUser":true,"clueSendImage":true,"chatNotifyMessage":"%USERNAME% received a chat message:\n\n```\n%MESSAGE%\n```","combatTaskUnlockMessage":"%USERNAME% has unlocked the rewards for the %COMPLETED% tier, by completing the combat task: %TASK%","slayerEnabled":false,"deathEnabled":false,"deathMinValue":0,"lootIncludeClueScrolls":true,"pkIncludeLocation":true,"lootIcons":true,"lootEnabled":true,"petNotifMessage":"%USERNAME% %GAME_MESSAGE%","nameFilterMode":"DENY","lootRarityThreshold":0,"maxRetries":3,"speedrunPBOnly":true,"embedFooterText":"Powered by Dink","includeLocation":true,"groupStorageNotifyMessage":"%USERNAME% has deposited:\n%DEPOSITED%\n\n%USERNAME% has withdrawn:\n%WITHDRAWN%","deathEmbedProtected":false,"diarySendImage":true,"questSendImage":true,"killCountSendImage":true,"sendGroupIronClanName":true,"speedrunSendImage":true,"lootRarityValueIntersection":false,"levelEnabled":true,"petEnabled":true,"chatMessageTypes":["GAME","COMMAND"],"tradeMinValue":0,"slayerPointThreshold":0,"petSendImage":true,"groupStorageMinValue":0,"embedFooterIcon":"https://github.com/pajlads/DinkPlugin/raw/master/icon.png","killCountInitial":false,"combatTaskSendImage":true,"lootSendImage":true,"deathNotifPvpEnabled":true,"pkSendImage":true,"gambleInterval":100,"combatTaskMessage":"%USERNAME% has completed %TIER% combat task: %TASK%","ignoreSeasonalWorlds":true,"collectionLogEnabled":true,"grandExchangeSendImage":true,"speedrunPBMessage":"%USERNAME% has just beat their personal best in a speedrun of %QUEST% with a time of %TIME%","screenshotHideChat":true,"deathSendImage":true,"diaryMinDifficulty":"EASY","lootImageMinValue":1000000,"clueMinTier":"BEGINNER","pkNotifyMessage":"%USERNAME% has PK'd %TARGET%","killCountPenanceQueen":false,"baseRetryDelay":2000,"clueImageMinValue":0,"deathIgnoreSafe":true,"levelMinValue":50,"levelIntervalOverride":80,"grandExchangeProgressSpacingMinutes":-1,"gambleSendImage":true,"pkEnabled":false,"imageWriteTimeout":30,"gambleNotifMessage":"%USERNAME% has reached %COUNT% high gambles","clueNotifMessage":"%USERNAME% has completed a %CLUE% clue, they have completed %COUNT%.\nThey obtained:\n\n%LOOT%","gambleRareLoot":true,"clueEnabled":false,"clueMinValue":0,"levelSendImage":true,"deathIgnoredRegions":"123, 456, 789","groupStorageIncludeClan":true,"chatSendImage":true,"pkSkipSafe":true,"levelNotifyCombat":false,"sendClanName":true,"playerLookupService":"OSRS_HISCORE","threadNameTemplate":"[%TYPE%] %MESSAGE%","discordWebhook":"https://discord.com/api/webhooks/1276007290922864651/BasMXaPdMQQoIWzpKhvpy6kxjl1XGgqrgKdt93jAITtMdCrX8urID8bEw8e5a8TW-n_W","tradeNotifyMessage":"%USERNAME% traded with %COUNTERPARTY%","lootIncludePlayer":true,"combatTaskMinTier":"HARD","grandExchangeIncludeCancelled":false,"deathSafeExceptions":["FIGHT_CAVE","INFERNO"],"groupStorageSendImage":true,"levelNotifMessage":"%USERNAME% has levelled %SKILL%","killCountBestTimeMessage":"%USERNAME% has defeated %BOSS% with a new personal best time of %TIME% and a completion count of %COUNT%","collectionSendImage":true,"screenshotScale":100,"notifyChat":false,"diaryEnabled":true,"chatPatterns":"You've unlocked an emote: *\nYou've completed the * event*\nYou have accepted * into *.\nYou will be logged out in approximately 30 minutes.*\nYou will be logged out in approximately 10 minutes.*\n::TriggerDink\n","lootNotifMessage":"%USERNAME% has looted: \n\n%LOOT%\nFrom: %SOURCE%","deathNotifPvpMessage":"%USERNAME% has just been PKed by %PKER% for %VALUELOST% gp...","groupStorageEnabled":false,"diaryMessage":"%USERNAME% has completed the %DIFFICULTY% %AREA% Achievement Diary, for a total of %TOTAL% diaries completed","minLootValue":500000,"pkMinValue":0,"notifyGrandExchange":false,"grandExchangeNotifyMessage":"%USERNAME% %TYPE% %ITEM% on the GE","killCountPB":false,"discordRichEmbeds":true,"slayerSendImage":true,"tradeSendImage":true,"grandExchangeMinValue":100000,"xpInterval":5,"clueShowItems":false,"killCountMessage":"%USERNAME% has defeated %BOSS% with a completion count of %COUNT%","groupStorageIncludePrice":true,"pkSkipFriendly":false,"lootRedirectPlayerKill":false,"gambleEnabled":false}</textarea>
+      </details>
+    </li>
+    <li>
+      <strong>Import in game</strong>
+      <p>Log in, type <kbd>::dinkimport</kbd> into the chat box and press Enter. Dink reads the settings from your clipboard and confirms in chat.</p>
+      <img class="shot" src="../img/dink/dinkimport.png" alt="::dinkimport typed into the in-game chat box" width="242" height="66" loading="lazy">
+    </li>
+    <li>
+      <strong>You're done</strong>
+      <p>Your drops, levels, pets and collection log slots now post in our <a href="https://discord.gg/s5f2mm5xyr" target="_blank" rel="noopener">Discord</a> automatically, like this:</p>
+      <img class="shot" src="../img/dink/discord-post.jpg" alt="A Dink post in Discord announcing a new collection log item, with a screenshot of the drop" width="463" height="588" loading="lazy">
+    </li>
+  </ol>
+
+  <p class="fine">Stuck? Ask in the clan chat or on Discord. Dink is made by <a href="https://github.com/pajlads/DinkPlugin" target="_blank" rel="noopener">pajlads</a>.</p>
+</main>
+
+<script>
+  (() => {
+    const btn = document.getElementById("copy");
+    const box = document.getElementById("config");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(box.value);
+      } catch {
+        box.closest("details").open = true;
+        box.select();
+        document.execCommand("copy");
+      }
+      btn.classList.add("done");
+      btn.textContent = "✅ Copied! Now type ::dinkimport in game";
+      setTimeout(() => { btn.classList.remove("done"); btn.textContent = "📋 Copy settings"; }, 4000);
+    });
+  })();
+</script>
+</body>
+</html>

@@ -28,7 +28,7 @@ jobs:
       - name: Add the commit link
         run: |
           mkdir _site
-          cp -r img CNAME _site/
+          cp -r img dink CNAME _site/
           find='commits/main">local copy</a>'
           test "$(grep -cF "$find" index.html)" = 1
           sed "s|$find|commit/$GITHUB_SHA\">commit ${GITHUB_SHA::7}</a>|" index.html > _site/index.html
