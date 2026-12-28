@@ -174,6 +174,7 @@
     background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent);
     transform: skewX(-20deg);
     animation: pot-shine 3s ease-in-out infinite;
+    will-change: transform;
   }
   @keyframes pot-glow {
     50% { box-shadow: 0 0 38px rgba(170, 120, 255, .95), 0 0 6px rgba(230, 215, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .5); }
@@ -198,9 +199,10 @@
   .soon i { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; animation: soon-blink 1.2s steps(2, jump-none) infinite; }
   @keyframes soon-pulse { 50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 60, 120, .9); } }
   @keyframes soon-blink { 50% { opacity: .2; } }
+  /* 190% of the pot = 422% of this 45%-wide strip */
   @keyframes pot-shine {
-    0%, 55% { left: -60%; }
-    100% { left: 130%; }
+    0%, 55% { transform: translateX(0) skewX(-20deg); }
+    100% { transform: translateX(422%) skewX(-20deg); }
   }
   @media (prefers-reduced-motion: reduce) { .pot, .pot::after, .soon, .soon i { animation: none; } .pot::after { display: none; } }
   .banner h2 { margin: 0 0 4px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
@@ -233,7 +235,6 @@
     text-decoration: none;
     transition: transform .15s, box-shadow .15s, filter .15s;
   }
-  .signup::after { content: " →"; }
   .signup:hover, .signup:focus-visible { transform: translateY(-2px); box-shadow: 0 0 28px rgba(160, 110, 255, .5); filter: brightness(1.1); outline: none; }
 
   /* Previous results */
@@ -317,15 +318,154 @@
   .tool-dink .cta { color: #f9a8d4; }
   .tool-logo { flex: none; width: 32px; height: 48px; image-rendering: pixelated; }
   .cta { color: var(--accent); font-weight: 600; font-size: .92rem; }
-  .cta::after { content: " →"; }
 
   footer { margin-top: 48px; font-size: .9rem; color: var(--muted); }
   footer a { color: var(--muted); }
+
+  /* ---------- Visual polish: glows, motion and hover feedback ---------- */
+  ::selection { background: rgba(139, 92, 246, .5); color: #fff; }
+  html { scrollbar-color: #4b3a99 var(--bg); }
+
+  /* Entrance: blocks rise in one after another (classes added by script) */
+  .rise { opacity: 0; }
+  .rise.in { opacity: 1; animation: rise .8s cubic-bezier(.2, .75, .2, 1) var(--d, 0s) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.98); } }
+
+  /* Shimmering, glowing "Revolt" */
+  h1 span {
+    background: linear-gradient(100deg, #9b6bff 0%, #c9a8ff 20%, #fff 30%, #c9a8ff 40%, #9b6bff 60%, #b48cff 100%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 12px rgba(160, 110, 255, .6));
+    animation: title-shine 5s ease-in-out infinite;
+  }
+  @keyframes title-shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: -150% 0; } }
+
+  /* Home world pill with a live "ping" dot */
+  .world { display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 0 16px rgba(139, 92, 246, .15); }
+  .world::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c4a1ff;
+    box-shadow: 0 0 8px #b48cff;
+    animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite;
+  }
+  @keyframes ping { 0% { box-shadow: 0 0 8px #b48cff, 0 0 0 0 rgba(180, 140, 255, .7); } 70%, 100% { box-shadow: 0 0 8px #b48cff, 0 0 0 9px rgba(180, 140, 255, 0); } }
+
+  /* Buttons: breathing glow, a shine sweep on hover and a squish on press */
+  .discord, .signup, .wom { position: relative; overflow: hidden; }
+  .discord::after, .signup::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -75%;
+    width: 50%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+  .discord:hover::after, .discord:focus-visible::after, .signup:hover::before, .signup:focus-visible::before { left: 135%; transition: left .7s ease; }
+  .discord svg { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .discord:hover svg { transform: rotate(-10deg) scale(1.15); }
+  .discord:active, .signup:active, .wom:active, .tool:active, .results:active { transform: translateY(0) scale(.97); transition-duration: .06s; }
+
+  /* Bingo banner: a light races around the border. A big conic-gradient square
+     spins behind an opaque inner panel, so only a thin rim of it shows. It is
+     rotated with transform, which the GPU does without repainting. */
+  .banner { position: relative; isolation: isolate; overflow: hidden; background: rgba(110, 75, 220, .55); border-color: rgba(139, 92, 246, .7); }
+  .banner::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    left: 50%;
+    top: 50%;
+    width: 250%;
+    aspect-ratio: 1;
+    background: conic-gradient(transparent 0 62%, rgba(180, 140, 255, .7) 76%, #fff 82%, rgba(180, 140, 255, .7) 88%, transparent 100%);
+    transform: translate(-50%, -50%);
+    animation: ring 4.5s linear infinite;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .banner::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1.5px;
+    border-radius: 10.5px;
+    background: linear-gradient(160deg, rgba(139, 92, 246, .2), rgba(60, 30, 140, .18)), #0d0a22;
+    pointer-events: none;
+  }
+  @keyframes ring { to { transform: translate(-50%, -50%) rotate(1turn); } }
+  .schedule li { padding: 4px 6px; margin: -4px -6px; border-radius: 8px; transition: background .2s, transform .2s; }
+  .schedule li:hover { background: rgba(139, 92, 246, .12); transform: translateX(4px); }
+
+  /* Countdown: glassy tiles, digits pop when they change */
+  .cd-units div {
+    background: linear-gradient(180deg, rgba(40, 28, 90, .55), rgba(8, 6, 20, .7));
+    box-shadow: inset 0 1px 0 rgba(200, 170, 255, .15), 0 0 14px rgba(139, 92, 246, .12);
+  }
+  .cd-units div:last-child { border-color: rgba(180, 140, 255, .55); }
+  .cd-units span { will-change: transform; }
+
+  /* Section headings get a glowing underline */
+  .section-heading::after, #tools-heading::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 2px;
+    margin-top: 6px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #c4a1ff, rgba(139, 92, 246, 0));
+    box-shadow: 0 0 10px rgba(180, 140, 255, .8);
+  }
+
+  /* Cards: a spotlight follows the cursor, icons and arrows react */
+  .tool, .results { position: relative; overflow: hidden; --glow: rgba(180, 140, 255, .2); }
+  .tool-dink { --glow: rgba(244, 114, 182, .22); }
+  .tool > *, .results > * { position: relative; }
+  .tool::before, .results::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  .tool:hover::before, .results:hover::before, .tool:focus-visible::before, .results:focus-visible::before { opacity: 1; }
+  .tool-icon, .tool-logo, .results .icon { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), filter .35s; }
+  .tool:hover .tool-icon, .tool:hover .tool-logo, .results:hover .icon { transform: scale(1.18) rotate(-8deg); filter: drop-shadow(0 0 10px var(--glow)); }
+  .cta::after, .signup::after { content: "→"; display: inline-block; margin-left: .3em; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .results .arrow { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .tool:hover .cta::after, .signup:hover::after, .results:hover .arrow { transform: translateX(5px); }
+  .new { animation: new-glow 2s ease-in-out infinite; }
+  @keyframes new-glow { 50% { box-shadow: 0 0 20px rgba(160, 110, 255, .95); } }
+
+  /* Characters breathe gently */
+  .char-left { animation: float 6s ease-in-out infinite; }
+  .char-right { animation: float 7s ease-in-out -2s infinite; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+
+  /* Cursor sparkles and click bursts */
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 span, .world::before, .banner::before, .new, .char { animation: none; }
+    .banner::before { display: none; }
+    .discord::after, .signup::before { display: none; }
+  }
 
 </style>
 </head>
 <body>
 <canvas id="void" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 <img class="char char-left" src="img/char-left.png" alt="" width="167" height="360">
 <img class="char char-right" src="img/char-right.png" alt="" width="446" height="972">
 <main>
@@ -333,7 +473,7 @@
     <div class="top">
       <h1>Iron <span>Revolt</span></h1>
       <!-- .github/workflows/pages.yml replaces this link's address and text with the published commit -->
-      <p class="ver">v1.3 · <a target="_blank" rel="noopener" href="https://github.com/ironrevolt/ironrevolt.github.io/commits/main">local copy</a></p>
+      <p class="ver">v1.4 · <a target="_blank" rel="noopener" href="https://github.com/ironrevolt/ironrevolt.github.io/commits/main">local copy</a></p>
     </div>
     <p class="tagline">An Old School RuneScape clan.</p>
     <div class="world">Home world <b>354</b></div>
@@ -452,21 +592,61 @@
     const soon = document.getElementById("soon-text");
     const el = id => document.getElementById(id);
     const pad = n => String(n).padStart(2, "0");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const POP = [{ transform: "translateY(-7px) scale(1.2)", color: "#e4d4ff", textShadow: "0 0 24px rgba(200, 160, 255, 1)" }, {}];
+    // Update a digit and pop it when it changes
+    function set(id, v) {
+      const e = el(id), text = String(v);
+      if (e.textContent === text) return;
+      e.textContent = text;
+      if (!still.matches) e.animate(POP, { duration: 500, easing: "cubic-bezier(.2, .8, .3, 1.3)" });
+    }
     box.hidden = false;
     function tick() {
       const now = Date.now();
       if (now > END) { banner.hidden = true; return; }
       const target = now < DRAFT ? DRAFT : END;
-      label.textContent = now < DRAFT ? "Bingo kicks off in" : "Bingo ends in";
-      soon.textContent = now < DRAFT ? "Starting soon" : "Live now";
+      const labelText = now < DRAFT ? "Bingo kicks off in" : "Bingo ends in";
+      const soonText = now < DRAFT ? "Starting soon" : "Live now";
+      if (label.textContent !== labelText) label.textContent = labelText;
+      if (soon.textContent !== soonText) soon.textContent = soonText;
       const t = Math.floor((target - now) / 1000);
-      el("cd-d").textContent = Math.floor(t / 86400);
-      el("cd-h").textContent = pad(Math.floor(t / 3600) % 24);
-      el("cd-m").textContent = pad(Math.floor(t / 60) % 60);
-      el("cd-s").textContent = pad(t % 60);
-      setTimeout(tick, 1000 - (now % 1000));
+      set("cd-d", Math.floor(t / 86400));
+      set("cd-h", pad(Math.floor(t / 3600) % 24));
+      set("cd-m", pad(Math.floor(t / 60) % 60));
+      set("cd-s", pad(t % 60));
     }
+    // Checking often keeps it on time even when a timer fires late (busy tab, throttling);
+    // set() only touches the page when a digit actually changes.
     tick();
+    const timer = setInterval(() => { if (banner.hidden) clearInterval(timer); else tick(); }, 200);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !banner.hidden) tick(); });
+  })();
+</script>
+
+<script>
+  // Entrance animation and the cursor spotlight on cards.
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = document.querySelectorAll("header > *, .banner, .section-heading, #tools-heading, .section-intro, .tools > li, .results, footer");
+    const seen = new IntersectionObserver(entries => {
+      let n = 0;
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.style.setProperty("--d", `${Math.min(n++, 8) * 70}ms`);
+        e.target.classList.add("in");
+        seen.unobserve(e.target);
+      }
+    }, { rootMargin: "0px 0px -40px 0px" });
+    items.forEach(el => { el.classList.add("rise"); seen.observe(el); });
+
+    document.addEventListener("pointermove", e => {
+      const card = e.target.closest?.(".tool, .results");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
   })();
 </script>
 
@@ -643,6 +823,64 @@
       glow(e.x, e.y - 40, 320 * e.s, .16 + .05 * Math.sin(now * 9 + e.x) + .03 * Math.sin(now * 23 + e.x));
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
+    renderFx();
+  }
+
+  // ---------- cursor sparkles & click bursts (drawn above the page) ----------
+  const fx = document.getElementById("fx");
+  const fctx = fx.getContext("2d");
+  let sparks = [], fxDirty = false, lastPX = null, lastPY = null;
+
+  function addSpark(x, y, speed, big) {
+    const a = rand(0, TAU), v = rand(.3, 1) * speed;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (big ? 60 : 10),
+                  life: 0, max: rand(.45, big ? 1.1 : .8), size: rand(big ? 8 : 5, big ? 16 : 10),
+                  rot: rand(0, TAU), vr: rand(-6, 6), hue: rand(255, 290) });
+  }
+
+  function updateFx(dt) {
+    for (const p of sparks) {
+      p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      p.vx *= 1 - 2.5 * dt; p.vy = p.vy * (1 - 2.5 * dt) + 140 * dt; p.rot += p.vr * dt;
+    }
+    sparks = sparks.filter(p => p.life < p.max);
+  }
+
+  function renderFx() {
+    if (!sparks.length && !fxDirty) return;
+    fctx.setTransform(1, 0, 0, 1, 0, 0);
+    fctx.clearRect(0, 0, fx.width, fx.height);
+    fxDirty = sparks.length > 0;
+    fctx.globalCompositeOperation = "lighter";
+    for (const p of sparks) {
+      const u = p.life / p.max, a = (1 - u) * Math.min(1, u * 8);
+      const sz = p.size * (1 - u * .5);
+      fctx.globalAlpha = a * .5;
+      fctx.drawImage(glowSprite, (p.x - sz) * dpr, (p.y - sz) * dpr, sz * 2 * dpr, sz * 2 * dpr);
+      fctx.globalAlpha = a;
+      fctx.setTransform(dpr, 0, 0, dpr, p.x * dpr, p.y * dpr);
+      fctx.rotate(p.rot);
+      fctx.drawImage(starSprite, -sz / 2, -sz / 2, sz, sz);
+      fctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    fctx.globalAlpha = 1;
+  }
+
+  if (!reduced) {
+    // a trail of sparkles behind a mouse pointer
+    window.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      if (lastPX !== null) {
+        const d = Math.hypot(e.clientX - lastPX, e.clientY - lastPY);
+        if (Math.random() < Math.min(1, d / 18)) addSpark(e.clientX, e.clientY, 40, false);
+      }
+      lastPX = e.clientX; lastPY = e.clientY;
+    }, { passive: true });
+    // a burst on every click or tap, bigger on buttons and cards
+    window.addEventListener("pointerdown", e => {
+      const big = e.target.closest?.("a, button");
+      for (let i = 0; i < (big ? 26 : 12); i++) addSpark(e.clientX, e.clientY, big ? 320 : 180, true);
+    }, { passive: true });
   }
 
   // ---------- loop & sizing ----------
@@ -650,7 +888,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     const oldH = H;
     W = window.innerWidth; H = window.innerHeight;
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.width = fx.width = Math.round(W * dpr); canvas.height = fx.height = Math.round(H * dpr);
     // mobile URL bars change the height while scrolling; only rebuild on width changes
     if (W !== builtW) { builtW = W; buildStars(); }
     else if (Math.abs(H - oldH) > 120) buildStars();
@@ -663,6 +901,7 @@
     last = t; now = t;
     scrollY = window.scrollY;
     update(dt);
+    updateFx(dt);
     render();
     requestAnimationFrame(frame);
   }

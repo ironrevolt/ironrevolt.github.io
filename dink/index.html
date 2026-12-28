@@ -121,6 +121,58 @@
     box-shadow: 0 4px 18px rgba(0, 0, 0, .5);
   }
   .fine { margin: 28px 0 0; color: var(--muted); font-size: .9rem; }
+
+  /* ---------- Visual polish ---------- */
+  ::selection { background: rgba(244, 114, 182, .45); color: #fff; }
+  h1 span {
+    background: linear-gradient(100deg, #f472b6 0%, #f9a8d4 20%, #fff 30%, #f9a8d4 40%, #f472b6 60%, #ec4899 100%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 12px rgba(244, 114, 182, .55));
+    animation: title-shine 5s ease-in-out infinite;
+  }
+  @keyframes title-shine { 0% { background-position: 100% 0; } 60%, 100% { background-position: -150% 0; } }
+  h1 .logo { animation: bob 3s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(244, 114, 182, .5)); }
+  @keyframes bob { 50% { transform: translateY(-4px) rotate(-4deg); } }
+  .back { display: inline-block; transition: color .2s, transform .2s; }
+  .back:hover { transform: translateX(-4px); }
+
+  .steps > li { transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .steps > li:hover { border-color: rgba(180, 140, 255, .6); box-shadow: 0 0 26px rgba(139, 92, 246, .2); transform: translateY(-2px); }
+  .steps > li::before { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .35s; }
+  .steps > li:hover::before { transform: scale(1.15) rotate(-8deg); box-shadow: 0 0 24px rgba(160, 110, 255, .8); }
+  .shot { transition: transform .3s, box-shadow .3s; }
+  .shot:hover { transform: scale(1.02); box-shadow: 0 6px 28px rgba(139, 92, 246, .35); }
+
+  .copy { position: relative; overflow: visible; animation: breathe 3s ease-in-out infinite; }
+  .copy:hover, .copy:focus-visible, .copy.done { animation: none; }
+  .copy:active { transform: scale(.96); transition-duration: .06s; }
+  @keyframes breathe { 50% { box-shadow: 0 0 30px rgba(160, 110, 255, .55); } }
+  .spark {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 8px;
+    height: 8px;
+    margin: -4px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 10px var(--c);
+    pointer-events: none;
+    animation: burst .8s cubic-bezier(.1, .7, .3, 1) forwards;
+  }
+  @keyframes burst { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+
+  .rise { opacity: 0; }
+  .rise.in { opacity: 1; animation: rise .8s cubic-bezier(.2, .75, .2, 1) var(--d, 0s) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.98); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 span, h1 .logo, .copy { animation: none; }
+    .steps > li, .shot { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -138,7 +190,7 @@
     <li>
       <strong>Copy the clan settings</strong>
       <p>This copies our Dink settings, including the Discord webhook, to your clipboard.</p>
-      <button class="copy" id="copy" type="button">📋 Copy settings</button>
+      <button class="copy" id="copy" type="button"><span id="copy-text">📋 Copy settings</span></button>
       <details>
         <summary>Button not working? Copy it by hand</summary>
         <textarea id="config" readonly spellcheck="false" aria-label="Dink settings">{"killCountInterval":100,"combatTaskEnabled":true,"gambleRareNotifMessage":"%USERNAME% has received rare loot at gamble count %COUNT%: \n\n%LOOT%","speedrunEnabled":false,"questEnabled":true,"deathNotifMessage":"%USERNAME% has died...","collectionNotifMessage":"%USERNAME% has added %ITEM% to their collection","levelNotifyVirtual":true,"questNotifMessage":"%USERNAME% has completed a quest: %QUEST%","killCountEnabled":true,"slayerNotifMessage":"%USERNAME% has completed a slayer task: %TASK%, getting %POINTS% points and making that %TASKCOUNT% tasks completed","levelInterval":10,"notifyTrades":false,"speedrunMessage":"%USERNAME% has just finished a speedrun of %QUEST% with a time of %TIME% (their PB is %BEST%)","sendDiscordUser":true,"clueSendImage":true,"chatNotifyMessage":"%USERNAME% received a chat message:\n\n```\n%MESSAGE%\n```","combatTaskUnlockMessage":"%USERNAME% has unlocked the rewards for the %COMPLETED% tier, by completing the combat task: %TASK%","slayerEnabled":false,"deathEnabled":false,"deathMinValue":0,"lootIncludeClueScrolls":true,"pkIncludeLocation":true,"lootIcons":true,"lootEnabled":true,"petNotifMessage":"%USERNAME% %GAME_MESSAGE%","nameFilterMode":"DENY","lootRarityThreshold":0,"maxRetries":3,"speedrunPBOnly":true,"embedFooterText":"Powered by Dink","includeLocation":true,"groupStorageNotifyMessage":"%USERNAME% has deposited:\n%DEPOSITED%\n\n%USERNAME% has withdrawn:\n%WITHDRAWN%","deathEmbedProtected":false,"diarySendImage":true,"questSendImage":true,"killCountSendImage":true,"sendGroupIronClanName":true,"speedrunSendImage":true,"lootRarityValueIntersection":false,"levelEnabled":true,"petEnabled":true,"chatMessageTypes":["GAME","COMMAND"],"tradeMinValue":0,"slayerPointThreshold":0,"petSendImage":true,"groupStorageMinValue":0,"embedFooterIcon":"https://github.com/pajlads/DinkPlugin/raw/master/icon.png","killCountInitial":false,"combatTaskSendImage":true,"lootSendImage":true,"deathNotifPvpEnabled":true,"pkSendImage":true,"gambleInterval":100,"combatTaskMessage":"%USERNAME% has completed %TIER% combat task: %TASK%","ignoreSeasonalWorlds":true,"collectionLogEnabled":true,"grandExchangeSendImage":true,"speedrunPBMessage":"%USERNAME% has just beat their personal best in a speedrun of %QUEST% with a time of %TIME%","screenshotHideChat":true,"deathSendImage":true,"diaryMinDifficulty":"EASY","lootImageMinValue":1000000,"clueMinTier":"BEGINNER","pkNotifyMessage":"%USERNAME% has PK'd %TARGET%","killCountPenanceQueen":false,"baseRetryDelay":2000,"clueImageMinValue":0,"deathIgnoreSafe":true,"levelMinValue":50,"levelIntervalOverride":80,"grandExchangeProgressSpacingMinutes":-1,"gambleSendImage":true,"pkEnabled":false,"imageWriteTimeout":30,"gambleNotifMessage":"%USERNAME% has reached %COUNT% high gambles","clueNotifMessage":"%USERNAME% has completed a %CLUE% clue, they have completed %COUNT%.\nThey obtained:\n\n%LOOT%","gambleRareLoot":true,"clueEnabled":false,"clueMinValue":0,"levelSendImage":true,"deathIgnoredRegions":"123, 456, 789","groupStorageIncludeClan":true,"chatSendImage":true,"pkSkipSafe":true,"levelNotifyCombat":false,"sendClanName":true,"playerLookupService":"OSRS_HISCORE","threadNameTemplate":"[%TYPE%] %MESSAGE%","discordWebhook":"https://discord.com/api/webhooks/1276007290922864651/BasMXaPdMQQoIWzpKhvpy6kxjl1XGgqrgKdt93jAITtMdCrX8urID8bEw8e5a8TW-n_W","tradeNotifyMessage":"%USERNAME% traded with %COUNTERPARTY%","lootIncludePlayer":true,"combatTaskMinTier":"HARD","grandExchangeIncludeCancelled":false,"deathSafeExceptions":["FIGHT_CAVE","INFERNO"],"groupStorageSendImage":true,"levelNotifMessage":"%USERNAME% has levelled %SKILL%","killCountBestTimeMessage":"%USERNAME% has defeated %BOSS% with a new personal best time of %TIME% and a completion count of %COUNT%","collectionSendImage":true,"screenshotScale":100,"notifyChat":false,"diaryEnabled":true,"chatPatterns":"You've unlocked an emote: *\nYou've completed the * event*\nYou have accepted * into *.\nYou will be logged out in approximately 30 minutes.*\nYou will be logged out in approximately 10 minutes.*\n::TriggerDink\n","lootNotifMessage":"%USERNAME% has looted: \n\n%LOOT%\nFrom: %SOURCE%","deathNotifPvpMessage":"%USERNAME% has just been PKed by %PKER% for %VALUELOST% gp...","groupStorageEnabled":false,"diaryMessage":"%USERNAME% has completed the %DIFFICULTY% %AREA% Achievement Diary, for a total of %TOTAL% diaries completed","minLootValue":500000,"pkMinValue":0,"notifyGrandExchange":false,"grandExchangeNotifyMessage":"%USERNAME% %TYPE% %ITEM% on the GE","killCountPB":false,"discordRichEmbeds":true,"slayerSendImage":true,"tradeSendImage":true,"grandExchangeMinValue":100000,"xpInterval":5,"clueShowItems":false,"killCountMessage":"%USERNAME% has defeated %BOSS% with a completion count of %COUNT%","groupStorageIncludePrice":true,"pkSkipFriendly":false,"lootRedirectPlayerKill":false,"gambleEnabled":false}</textarea>
@@ -162,7 +214,21 @@
 <script>
   (() => {
     const btn = document.getElementById("copy");
+    const label = document.getElementById("copy-text");
     const box = document.getElementById("config");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // A little confetti pop out of the copy button
+    function burst() {
+      if (reduced) return;
+      const colors = ["#f472b6", "#b48cff", "#fff", "#f9a8d4", "#8b5cf6"];
+      for (let i = 0; i < 22; i++) {
+        const s = document.createElement("span"), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+        s.className = "spark";
+        s.style.cssText = `--x:${20 + Math.random() * 60}%;--y:50%;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 20}px;--c:${colors[i % colors.length]}`;
+        btn.append(s);
+        s.addEventListener("animationend", () => s.remove());
+      }
+    }
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(box.value);
@@ -171,9 +237,31 @@
         box.select();
         document.execCommand("copy");
       }
+      burst();
       btn.classList.add("done");
-      btn.textContent = "✅ Copied! Now type ::dinkimport in game";
-      setTimeout(() => { btn.classList.remove("done"); btn.textContent = "📋 Copy settings"; }, 4000);
+      label.textContent = "✅ Copied! Now type ::dinkimport in game";
+      setTimeout(() => { btn.classList.remove("done"); label.textContent = "📋 Copy settings"; }, 4000);
+    });
+  })();
+</script>
+
+<script>
+  // Steps rise in one after another
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const seen = new IntersectionObserver(entries => {
+      let n = 0;
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.style.setProperty("--d", `${Math.min(n++, 6) * 90}ms`);
+        e.target.classList.add("in");
+        seen.unobserve(e.target);
+      }
+    }, { rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll("main > *, .steps > li").forEach(el => {
+      if (el.matches("ol.steps")) return;
+      el.classList.add("rise");
+      seen.observe(el);
     });
   })();
 </script>
