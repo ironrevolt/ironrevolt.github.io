@@ -143,6 +143,66 @@
     border-radius: 12px;
     box-shadow: 0 0 32px rgba(139, 92, 246, .18), inset 0 0 24px rgba(139, 92, 246, .08);
   }
+  /* Badge row on the bingo banner: glowing purple prize pot and a hype tag */
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+  .pot {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d9c4ff, #9b6bff 35%, #6d28d9 70%, #b48cff);
+    border: 1px solid #e4d4ff;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, .55), 0 1px 0 rgba(40, 10, 90, .6);
+    font-weight: 800;
+    font-size: .95rem;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px rgba(155, 107, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .5);
+    animation: pot-glow 2.4s ease-in-out infinite;
+  }
+  .pot b { font-size: 1.15rem; letter-spacing: 0; }
+  .pot::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent);
+    transform: skewX(-20deg);
+    animation: pot-shine 3s ease-in-out infinite;
+  }
+  @keyframes pot-glow {
+    50% { box-shadow: 0 0 38px rgba(170, 120, 255, .95), 0 0 6px rgba(230, 215, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  }
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 14px 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff4d8d, #ff2e63 50%, #ff7a45);
+    border: 1px solid #ffc2d4;
+    color: #fff;
+    font-weight: 800;
+    font-size: .95rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px rgba(255, 60, 120, .55);
+    animation: soon-pulse 1.2s ease-in-out infinite;
+  }
+  .soon i { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; animation: soon-blink 1.2s steps(2, jump-none) infinite; }
+  @keyframes soon-pulse { 50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 60, 120, .9); } }
+  @keyframes soon-blink { 50% { opacity: .2; } }
+  @keyframes pot-shine {
+    0%, 55% { left: -60%; }
+    100% { left: 130%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pot, .pot::after, .soon, .soon i { animation: none; } .pot::after { display: none; } }
   .banner h2 { margin: 0 0 4px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
   .countdown { margin: 14px 0 18px; }
   .cd-label { margin: 0 0 8px; color: var(--muted); font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
@@ -229,6 +289,21 @@
   .tool strong { display: block; font-size: 1.1rem; }
   .tool p { margin: 4px 0 10px; color: var(--muted); font-size: .95rem; }
   .tool em { color: var(--text); }
+  .new {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    vertical-align: 2px;
+    background: linear-gradient(135deg, #8b5cf6, #5b3fd0);
+    border: 1px solid rgba(200, 170, 255, .6);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(139, 92, 246, .6);
+  }
   /* Pink card for the Dink guide, matching the plugin's logo */
   .tool-dink {
     border-color: rgba(244, 114, 182, .55);
@@ -258,7 +333,7 @@
     <div class="top">
       <h1>Iron <span>Revolt</span></h1>
       <!-- .github/workflows/pages.yml replaces this link's address and text with the published commit -->
-      <p class="ver">v1.2 · <a target="_blank" rel="noopener" href="https://github.com/ironrevolt/ironrevolt.github.io/commits/main">local copy</a></p>
+      <p class="ver">v1.3 · <a target="_blank" rel="noopener" href="https://github.com/ironrevolt/ironrevolt.github.io/commits/main">local copy</a></p>
     </div>
     <p class="tagline">An Old School RuneScape clan.</p>
     <div class="world">Home world <b>354</b></div>
@@ -275,9 +350,13 @@
   </header>
 
   <section class="banner" id="bingo-banner" aria-labelledby="bingo-heading">
+    <div class="badges">
+      <p class="pot"><span aria-hidden="true">💰</span> Prize pot <b>1B+</b></p>
+      <p class="soon" id="soon"><i aria-hidden="true"></i> <span id="soon-text">Starting soon</span></p>
+    </div>
     <h2 id="bingo-heading">📣 Bingo sign-ups are open!</h2>
     <div class="countdown" id="countdown" hidden>
-      <p class="cd-label" id="cd-label">Bingo draft starts in</p>
+      <p class="cd-label" id="cd-label">Bingo kicks off in</p>
       <div class="cd-units">
         <div><span id="cd-d">0</span><small>days</small></div>
         <div><span id="cd-h">00</span><small>hrs</small></div>
@@ -286,7 +365,9 @@
       </div>
     </div>
     <ul class="schedule">
-      <li><span>📝</span><div><b>Sat, Jan 2 @ 2:00 PM EST</b> – Team draft. The board is revealed and bingo starts as soon as the draft wraps up.</div></li>
+      <li><span>⚔️</span><div><b>Sat, Jan 2 @ 2:00 PM EST</b> – Captains' challenge</div></li>
+      <li><span>📝</span><div><b>Straight after</b> – Team draft</div></li>
+      <li><span>🚀</span><div><b>Right after the draft</b> – Bingo starts immediately. The board is revealed, go!</div></li>
       <li><span>🏁</span><div><b>Sun, Jan 17</b> – Bingo ends at 11:59 PM EST</div></li>
     </ul>
     <p class="note">Tiles, rules and prizes coming soon.</p>
@@ -314,12 +395,22 @@
     <p class="section-intro">Tools built by our clan.</p>
     <ul class="tools">
       <li>
+        <a class="tool" href="https://ironrevolt.github.io/mahogany-homes-calculator/" target="_blank" rel="noopener">
+          <span class="tool-icon" aria-hidden="true">🪵</span>
+          <div>
+            <strong>Mahogany Homes Calculator<span class="new">New</span></strong>
+            <p>Simple Mahogany Homes cons leveling calc with bank import.</p>
+            <span class="cta">Plan your planks</span>
+          </div>
+        </a>
+      </li>
+      <li>
         <a class="tool" href="https://ironrevolt.github.io/sra-dry-tracker/" target="_blank" rel="noopener">
           <span class="tool-icon" aria-hidden="true">🪓</span>
           <div>
             <strong>SRA Dry Tracker</strong>
             <p>See how dry you really are on the Soulreaper axe. Enter your RSN to get your odds, luck percentile and estimated time to the drop.</p>
-            <span class="cta">Check your dry streak</span>
+            <span class="cta">Check your luck</span>
           </div>
         </a>
       </li>
@@ -328,7 +419,7 @@
           <span class="tool-icon" aria-hidden="true">📸</span>
           <div>
             <strong>Screenshot Gallery</strong>
-            <p>All your RuneLite screenshots (drops, levels, pets) in one searchable gallery. Runs locally, so nothing gets uploaded.</p>
+            <p>All your RuneLite screenshots (drops, levels, pets) in one searchable gallery.</p>
             <span class="cta">Open the gallery</span>
           </div>
         </a>
@@ -358,6 +449,7 @@
     if (Date.now() > END) { banner.hidden = true; return; }
     const box = document.getElementById("countdown");
     const label = document.getElementById("cd-label");
+    const soon = document.getElementById("soon-text");
     const el = id => document.getElementById(id);
     const pad = n => String(n).padStart(2, "0");
     box.hidden = false;
@@ -365,7 +457,8 @@
       const now = Date.now();
       if (now > END) { banner.hidden = true; return; }
       const target = now < DRAFT ? DRAFT : END;
-      label.textContent = now < DRAFT ? "Bingo draft starts in" : "Bingo ends in";
+      label.textContent = now < DRAFT ? "Bingo kicks off in" : "Bingo ends in";
+      soon.textContent = now < DRAFT ? "Starting soon" : "Live now";
       const t = Math.floor((target - now) / 1000);
       el("cd-d").textContent = Math.floor(t / 86400);
       el("cd-h").textContent = pad(Math.floor(t / 3600) % 24);
